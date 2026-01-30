@@ -1,1 +1,44 @@
-<p>emicalc works!</p>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 450px;">
+
+    <h3 class="text-center fw-bold mb-3">EMI Calculator</h3>
+    <p class="text-center text-muted mb-4">
+      Calculate your monthly loan EMI
+    </p>
+
+    <div class="mb-3">
+      <label class="form-label">Loan Amount</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="loanAmount"
+        placeholder="Enter loan amount"
+      >
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Interest Rate (%)</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="interestRate"
+        placeholder="Enter annual interest rate"
+      >
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Duration (Years)</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="duration"
+        placeholder="Enter duration in years"
+      >
+    </div>
+    <button class="btn btn-dark w-100" (click)="calculateEMI()">
+      Calculate EMI
+    </button>
+    <div class="alert alert-success text-center mt-4">
+      <strong>Monthly EMI:</strong> ₹ {{ emi | number:'1.2-2' }}
+    </div>
+
+  </div>
+</div>

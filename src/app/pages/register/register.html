@@ -1,1 +1,54 @@
-<p>register works!</p>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 420px;">
+
+    <h3 class="text-center fw-bold mb-3">Register</h3>
+    <p class="text-center text-muted mb-4">
+      Create an account to use EMI Calculator
+    </p>
+
+    <form (ngSubmit)="register()">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input
+          type="text"
+          class="form-control"
+          name="username"
+          [(ngModel)]="user.username"
+          placeholder="Enter username"
+        >
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="user.email"
+          placeholder="Enter email"
+        >
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="user.password"
+          placeholder="Enter password"
+        >
+      </div>
+      <button class="btn btn-success w-100">
+        Register
+      </button>
+
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      Already have an account?
+      <a routerLink="/login" class="text-decoration-none">
+        Login
+      </a>
+    </p>
+
+  </div>
+</div>
